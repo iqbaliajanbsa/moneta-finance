@@ -1,0 +1,13 @@
+const $=id=>document.getElementById(id);let items=JSON.parse(localStorage.getItem('moneta-items')||'[]');$('date').value=new Date().toISOString().slice(0,10);
+const money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+function save(){localStorage.setItem('moneta-items',JSON.stringify(items));render()}
+function render(){let inc=items.filter(x=>x.type==='income').reduce((a,x)=>a+x.amount,0),exp=items.filter(x=>x.type==='expense').reduce((a,x)=>a+x.amount,0);$('balance').textContent=money(inc-exp);$('income').textContent=money(inc);$('expense').textContent=money(exp);let f=$('filter').value,arr=items.filter(x=>f==='all'||x.type===f).sort((a,b)=>b.date.localeCompare(a.date));$('transactions').innerHTML=arr.length?arr.map(x=>`<div class="tx"><div><strong>${esc(x.title)}</strong><small>${esc(x.category)} · ${x.date}</small></div><div><strong class="${x.type==='income'?'plus':'minus'}">${x.type==='income'?'+':'−'}${money(x.amount)}</strong><button data-del="${x.id}">Hapus</button></div></div>`).join(''):'<p class="empty">Belum ada transaksi.</p>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('txForm').addEventListener('submit',e=>{e.preventDefault();items.push({id:Date.now(),type:$('type').value,title:$('title').value.trim(),category:$('category').value,amount:Number($('amount').value),date:$('date').value});save();e.target.reset();$('date').value=new Date().toISOString().slice(0,10)});
+$('transactions').addEventListener('click',e=>{let id=e.target.dataset.del;if(id&&confirm('Hapus transaksi ini?')){items=items.filter(x=>x.id!==Number(id));save()}});
+$('filter').addEventListener('change',render);
+$('export').onclick=()=>{let rows=[['Tanggal','Jenis','Nama','Kategori','Jumlah'],...items.map(x=>[x.date,x.type,x.title,x.category,x.amount])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');download('moneta-transaksi.csv',csv,'text/csv')};
+$('backup').onclick=()=>download('moneta-backup.json',JSON.stringify(items,null,2),'application/json');
+$('restore').onchange=async e=>{try{let data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data))throw Error();items=data;save();alert('Backup berhasil dipulihkan')}catch{alert('File backup tidak valid')}e.target.value=''};
+function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));render();
