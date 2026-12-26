@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d6b"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<title>Moneta Finance</title>
+</head>
+<body>
+<header><div><h1>Moneta Finance</h1><p>Keuangan pribadi, lebih teratur.</p></div></header>
+<main>
+<section class="summary">
+<div class="card balance"><small>Saldo saat ini</small><h2 id="balance">Rp0</h2></div>
+<div class="card"><small>Total pemasukan</small><h3 id="income">Rp0</h3></div>
+<div class="card"><small>Total pengeluaran</small><h3 id="expense">Rp0</h3></div>
+</section>
+<section class="panel">
+<h2>Tambah transaksi</h2>
+<form id="txForm">
+<label>Jenis transaksi<select id="type"><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></label>
+<label>Nama transaksi<input id="title" required placeholder="Contoh: Uang saku"></label>
+<label>Kategori<select id="category"><option>Gaji/Uang saku</option><option>Makanan</option><option>Transportasi</option><option>Belanja</option><option>Pendidikan</option><option>Hiburan</option><option>Lainnya</option></select></label>
+<label>Jumlah (Rp)<input id="amount" type="number" min="1" required placeholder="Contoh: 50000"></label>
+<label>Tanggal<input id="date" type="date" required></label>
+<button type="submit">Simpan transaksi</button>
+</form>
+</section>
+<section class="panel">
+<div class="section-head"><h2>Riwayat transaksi</h2><select id="filter"><option value="all">Semua</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></div>
+<div id="transactions" class="transactions"><p class="empty">Belum ada transaksi.</p></div>
+<div class="actions"><button id="export">Ekspor CSV</button><button id="backup">Backup JSON</button><label class="restore">Pulihkan JSON<input id="restore" type="file" accept="application/json"></label></div>
+</section>
+</main>
+<footer>Data disimpan di perangkat ini melalui browser.</footer>
+<script src="app.js"></script>
+</body></html>
