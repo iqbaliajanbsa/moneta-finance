@@ -6,6 +6,7 @@ Aplikasi pencatatan keuangan pribadi berbasis PWA.
 - Dashboard saldo, pemasukan, dan pengeluaran.
 - Catat transaksi pemasukan/pengeluaran, kategori, tanggal, dompet, dan catatan.
 - Dompet manual dengan saldo awal dan saldo berjalan.
+- Impor mutasi CSV generik dengan pemetaan kolom, pratinjau, dan pemeriksaan duplikat.
 - Anggaran bulanan dan laporan pengeluaran per kategori.
 - Pencarian dan filter riwayat transaksi.
 - Ekspor CSV serta backup/pemulihan JSON.
@@ -19,6 +20,8 @@ Data disimpan di localStorage browser pada perangkat ini. Data tidak otomatis te
 - OCR/ekstraksi otomatis dari foto struk belum diintegrasikan.
 - Foto struk tidak disimpan permanen pada versi ini.
 - Moneta Assistant belum terhubung ke layanan AI eksternal.
+- Impor CSV bergantung pada format file penyedia; format PDF/Excel dan variasi kolom yang tidak dikenali perlu dikonversi atau dipetakan terlebih dahulu. Periksa pratinjau sebelum konfirmasi.
+- Impor CSV tidak membuat koneksi otomatis ke DANA, GoPay, OVO, atau bank.
 - Data dompet dan transaksi bersifat lokal pada browser.
 
 ## Menjalankan
