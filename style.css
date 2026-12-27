@@ -81,3 +81,103 @@
 
 /* Moneta UI refinement v9 */
 .tx-heading-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.ai-shortcut{border:1px solid #cfe9dd;background:#effaf4;color:#087f5b;border-radius:12px;padding:12px 14px;font-size:12px;font-weight:800}.more-menu{display:grid;gap:10px}.more-menu button{display:flex;align-items:center;gap:13px;width:100%;padding:16px;border:1px solid var(--line);border-radius:15px;background:#fff;text-align:left;color:#263b53}.more-menu button>span:first-child{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#eaf7f0;color:#087f5b;font-size:20px}.more-menu button>span:nth-child(2){display:grid;gap:4px;flex:1}.more-menu button small{color:#8290a3;font-size:11px}.more-menu button b{font-size:20px;color:#91a0b1}.wallet-add-panel{margin-top:14px}.wallet-add-panel .notice{margin-bottom:0}.form-panel #incomeFields label{margin-bottom:12px}.form-panel #incomeFields label:last-child{margin-bottom:0}.form-panel .hidden{display:none!important}@media(max-width:560px){.tx-heading-actions{width:100%;display:grid;grid-template-columns:1fr}.ai-shortcut,.tx-add-btn{width:100%}.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}.tab{min-width:0}}
+
+
+/* Moneta visual redesign v10 — unified modern finance interface */
+:root{--green:#0d8b70;--green-dark:#08745e;--mint:#e6f7f2;--ink:#172b3d;--muted:#8291a1;--line:#e7edf2;--bg:#f3f6fa}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#edf4f5 0,#f4f6fa 340px);color:#172b3d;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+.topbar{position:relative;background:transparent;border:0;padding:18px max(18px,calc((100% - 1040px)/2))}
+.brand-mark{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#12a887,#08745e);box-shadow:0 7px 18px #0c987333}
+.brand h1{font-size:17px;letter-spacing:-.35px;color:#18364a}
+.brand p{color:#8294a0}
+.icon-btn{border:1px solid #e2eaf0;background:#fff;border-radius:13px;width:40px;height:40px}
+main{max-width:1040px;margin:10px auto 30px;padding:0 20px}
+.welcome{margin:8px 0 18px;align-items:center}
+.welcome h2{font-size:27px;letter-spacing:-.9px;color:#18364a;margin:6px 0 3px}
+.welcome p{font-size:12px;color:#7e8f9c}
+.eyebrow{font-size:9px;letter-spacing:1.6px;color:#0b9275}
+.welcome>.primary{border-radius:13px;padding:12px 17px;background:#0b8b70;box-shadow:0 8px 18px #0b8b7026}
+.hero-card{position:relative;overflow:hidden;isolation:isolate;border-radius:25px;padding:25px 27px;background:linear-gradient(115deg,#12394a 0%,#0e655b 58%,#0b8c70 100%);box-shadow:0 18px 36px #173d4930}
+.hero-card:before,.hero-card:after{content:"";position:absolute;border-radius:50%;z-index:-1;pointer-events:none}
+.hero-card:before{width:230px;height:230px;right:-55px;top:-120px;border:1px solid #ffffff20;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06}
+.hero-card:after{width:120px;height:120px;right:22%;bottom:-90px;background:#ffffff0b}
+.hero-top{color:#d1e8e4;font-size:12px}
+.light-btn{border-radius:10px;background:#ffffff16;border-color:#ffffff40}
+.hero-card h2{font-size:clamp(30px,5vw,38px);font-weight:800;letter-spacing:-1.1px;margin:13px 0 25px}
+.hero-stats{gap:45px}
+.hero-stats div{column-gap:8px}
+.hero-stats small{font-size:11px;color:#c2dfd9}
+.hero-stats strong{font-size:14px;letter-spacing:.1px}
+.tabs{position:sticky;top:8px;z-index:20;display:flex;justify-content:space-around;gap:5px;margin:19px 0 24px;padding:7px;background:#ffffffeb;border:1px solid #e5ecf1;border-radius:17px;box-shadow:0 8px 24px #19384b0b;backdrop-filter:blur(14px)}
+.tab{flex:1;min-width:0;border-radius:12px;padding:8px 5px;color:#8796a3;font-size:19px;transition:background .18s,color .18s}
+.tab span{font-size:10px;font-weight:650;letter-spacing:.05px}
+.tab.active{background:#e6f6f1;color:#087e67}
+.section-title{margin:25px 0 13px}
+.section-title h2{font-size:17px;font-weight:800;letter-spacing:-.35px;color:#203b4e}
+.text-btn{font-size:11px;color:#0b8a70}
+.wallet-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wallet-card,.panel,.metric{border:1px solid #e7edf2;border-radius:17px;background:#fff;box-shadow:0 7px 22px #19384b08}
+.wallet-card{padding:17px;min-height:112px}
+.wallet-icon{width:36px;height:36px;border-radius:12px;background:#e8f7f2;color:#0b8a70}
+.wallet-card small{font-size:10px;font-weight:650;color:#7f909d}
+.wallet-card strong{font-size:15px;letter-spacing:-.3px;color:#1d394c;margin-top:9px}
+.panel{padding:17px}
+.list-panel{padding:5px 17px}
+.tx{padding:14px 0}
+.assistant-banner{position:relative;overflow:hidden;border-radius:19px;padding:21px;background:linear-gradient(115deg,#173b4b,#126c60);box-shadow:0 12px 26px #183e4b20}
+.assistant-banner:after{content:"✦";position:absolute;right:22px;top:5px;font-size:90px;color:#ffffff0d;pointer-events:none}
+.assistant-banner h3{font-size:17px}
+.assistant-banner p{font-size:11px}
+.assistant-banner .light-btn{position:relative;z-index:1;background:#ffffff;color:#126b5d;border:0;font-weight:800;padding:10px 14px}
+.page{animation:monetaPageIn .2s ease both}
+@keyframes monetaPageIn{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+input,select,textarea{border:1px solid #dfe8ee;border-radius:12px;background:#fff;padding:12px 13px;font-size:13px;color:#1d394c;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:#58b9a2;box-shadow:0 0 0 3px #0b98751a}
+form label{color:#536979;font-size:11px;font-weight:700}
+.primary{background:#0b8b70;border-radius:12px;box-shadow:0 6px 15px #0b8b7020}
+.wallet-row{border:1px solid #e7edf2;border-radius:15px;background:#fff;box-shadow:0 5px 16px #19384b07;padding:15px}
+.wallet-row strong{color:#203b4e;font-size:13px}
+.wallet-row small{display:block;margin-top:4px;font-size:10px}
+.more-menu button{border-color:#e7edf2;border-radius:16px;padding:15px;box-shadow:0 5px 16px #19384b07}
+.more-menu button>span:first-child{background:#e7f7f2;color:#0b8a70}
+.assistant-intro{background:#e7f7f2;border:1px solid #d5eee6;border-radius:16px}
+.bubble.bot{border-radius:15px;background:#fff;border-color:#e6edf1}
+.bubble.user{border-radius:15px 15px 4px 15px;background:#dff4ed;color:#175b4d}
+.form-panel{border:1px solid #e1eaf0;box-shadow:0 20px 50px #18394b18}
+.form-panel.open{display:block}
+.type-switch label{border:1px solid #e5edf1;border-radius:12px;background:#f7fafb}
+.report-panel,.category-overview,.category-detail-card,.category-manager{border-color:#e5ecf1;box-shadow:0 7px 22px #19384b08}
+.tx-list-shell{border-color:#e5ecf1;box-shadow:0 7px 22px #19384b08}
+.tx-page-heading h2,.report-heading h2,.category-heading h2{color:#18364a}
+.tx-add-btn{background:linear-gradient(135deg,#119a7c,#08765f);box-shadow:0 8px 18px #0d8b7028}
+.tx-chip.active{background:#0d8b70;border-color:#0d8b70}
+.tx-summary-card{box-shadow:0 7px 20px #18384b0b}
+.report-insight{background:#f0f7ff;border-color:#e0eaf6}
+footer{color:#91a0aa}
+@media(min-width:900px){main{padding:0 24px}.hero-card{padding:29px 32px}.wallet-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs{max-width:100%;}}
+@media(max-width:600px){
+ body{background:linear-gradient(180deg,#edf4f5 0,#f4f6fa 300px)}
+ .topbar{padding:13px 16px 9px}
+ main{margin:7px auto 0;padding:0 15px 92px}
+ .welcome{align-items:flex-start;margin:8px 0 15px}
+ .welcome h2{font-size:22px}
+ .welcome>.primary{padding:10px 12px;font-size:11px;white-space:nowrap}
+ .hero-card{padding:21px 19px;border-radius:21px}
+ .hero-card h2{font-size:30px;margin:12px 0 21px}
+ .hero-stats{gap:28px}
+ .tabs{position:fixed;top:auto;bottom:max(9px,env(safe-area-inset-bottom));left:12px;right:12px;margin:0;padding:7px 5px;border-radius:19px;background:#fffffff2;box-shadow:0 10px 35px #17394b25;border:1px solid #e1e9ee;backdrop-filter:blur(18px)}
+ .tab{padding:7px 2px;gap:4px;font-size:18px}
+ .tab span{font-size:9px}
+ .wallet-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .wallet-card{padding:14px;min-height:104px}
+ .section-title{margin:22px 0 11px}
+ .assistant-banner{padding:18px;gap:12px}
+ .assistant-banner h3{font-size:15px}
+ .assistant-banner .light-btn{padding:9px 12px}
+ .category-overview-grid,.category-detail-grid{grid-template-columns:1fr}
+ .report-kpi-grid,.tx-summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tx-summary-card strong,.report-kpi strong{overflow-wrap:anywhere}
+ footer{padding:18px 10px 95px}
+}
+@media(max-width:370px){.welcome h2{font-size:20px}.hero-stats{gap:18px}.hero-stats strong{font-size:12px}.tab span{font-size:8px}.tx-summary-card small,.report-kpi small{display:none}}
