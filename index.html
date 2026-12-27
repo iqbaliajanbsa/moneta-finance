@@ -18,10 +18,17 @@
 <div class="section-title"><h2>Transaksi terbaru</h2><button class="text-btn" data-go="transactions">Lihat semua →</button></div><div class="panel list-panel" id="recentTransactions"></div>
 <div class="assistant-banner"><div><span class="eyebrow">MONETA AI</span><h3>Butuh gambaran keuangan?</h3><p>Tanyakan ringkasan berdasarkan catatanmu.</p></div><button id="openAssistant" class="light-btn">Buka AI →</button></div>
 </section>
-<section id="page-transactions" class="page">
-<div class="section-title"><h2>Semua transaksi</h2><button class="primary" id="newTransaction">＋ Tambah</button></div>
-<div class="filters"><input id="searchTx" placeholder="Cari transaksi..." aria-label="Cari transaksi"><select id="filter"><option value="all">Semua jenis</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></div>
-<div class="panel list-panel" id="transactions"></div>
+<section id="page-transactions" class="page transactions-page">
+<div class="tx-page-heading"><div><span class="eyebrow">CATATAN KEUANGAN</span><h2>Transaksi</h2><p>Semua pemasukan dan pengeluaranmu.</p></div><button class="tx-add-btn" id="newTransaction"><span>＋</span> Tambah transaksi</button></div>
+<div class="tx-summary-grid">
+<div class="tx-summary-card tx-income-card"><div class="tx-summary-label"><span class="tx-summary-icon">↙</span><span>Total pemasukan</span></div><strong id="txIncomeSummary">Rp0</strong><small>Akumulasi transaksi masuk</small></div>
+<div class="tx-summary-card tx-expense-card"><div class="tx-summary-label"><span class="tx-summary-icon">↗</span><span>Total pengeluaran</span></div><strong id="txExpenseSummary">Rp0</strong><small>Akumulasi transaksi keluar</small></div>
+<div class="tx-summary-card tx-balance-card"><div class="tx-summary-label"><span class="tx-summary-icon">◈</span><span>Selisih transaksi</span></div><strong id="txNetSummary">Rp0</strong><small>Pemasukan dikurangi pengeluaran</small></div>
+</div>
+<div class="tx-list-heading"><div><h3>Riwayat transaksi</h3><p id="txCount">Catatan transaksi terbaru</p></div></div>
+<div class="tx-tools"><label class="tx-search"><span>⌕</span><input id="searchTx" placeholder="Cari nama, kategori, atau dompet..." aria-label="Cari transaksi"></label><select id="filter" aria-label="Filter transaksi"><option value="all">Semua transaksi</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></div>
+<div class="tx-filter-chips" aria-label="Filter cepat"><button class="tx-chip active" data-tx-filter="all">Semua</button><button class="tx-chip" data-tx-filter="income">Pemasukan</button><button class="tx-chip" data-tx-filter="expense">Pengeluaran</button></div>
+<div class="tx-list-shell" id="transactions"></div>
 </section>
 <section id="page-receipt" class="page">
 <div class="section-title"><h2>Catat dari struk</h2></div>
