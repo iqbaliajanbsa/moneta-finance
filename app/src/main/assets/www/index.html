@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087f5b"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<title>Moneta Finance</title>
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="brand-mark">M</div><div><h1>Moneta Finance</h1><p>Atur uang, capai tujuan.</p></div></div><button id="privacyBtn" class="icon-btn" aria-label="Info penyimpanan">ⓘ</button></header>
+<main>
+<section class="welcome"><div><span class="eyebrow">RINGKASAN KEUANGAN</span><h2>Keuanganmu hari ini</h2><p id="todayLabel"></p></div><button class="primary" id="quickAdd">＋ Transaksi</button></section>
+<section class="hero-card"><div class="hero-top"><span>Total saldo</span><button id="toggleBalance" class="light-btn">Sembunyikan</button></div><h2 id="balance">Rp0</h2><div class="hero-stats"><div><span class="dot income-dot"></span><small>Pemasukan</small><strong id="income">Rp0</strong></div><div><span class="dot expense-dot"></span><small>Pengeluaran</small><strong id="expense">Rp0</strong></div></div></section>
+<nav class="tabs" aria-label="Navigasi utama"><button class="tab active" data-page="home">⌂<span>Beranda</span></button><button class="tab" data-page="transactions">↕<span>Transaksi</span></button><button class="tab" data-page="receipt">▧<span>Scan struk</span></button><button class="tab" data-page="reports">▥<span>Laporan</span></button><button class="tab" data-page="wallets">▣<span>Dompet</span></button></nav>
+<section id="page-home" class="page active">
+<div class="section-title"><h2>Dompet</h2><button class="text-btn" data-go="wallets">Lihat semua →</button></div><div id="walletPreview" class="wallet-grid"></div>
+<div class="section-title"><h2>Anggaran bulan ini</h2><button class="text-btn" data-go="reports">Detail →</button></div><div class="panel" id="budgetPreview"></div>
+<div class="section-title"><h2>Transaksi terbaru</h2><button class="text-btn" data-go="transactions">Lihat semua →</button></div><div class="panel list-panel" id="recentTransactions"></div>
+<div class="assistant-banner"><div><span class="eyebrow">MONETA AI</span><h3>Butuh gambaran keuangan?</h3><p>Tanyakan ringkasan berdasarkan catatanmu.</p></div><button id="openAssistant" class="light-btn">Buka AI →</button></div>
+</section>
+<section id="page-transactions" class="page transactions-page">
+<div class="tx-page-heading"><div><span class="eyebrow">CATATAN KEUANGAN</span><h2>Transaksi</h2><p>Semua pemasukan dan pengeluaranmu.</p></div><button class="tx-add-btn" id="newTransaction"><span>＋</span> Tambah transaksi</button></div>
+<div class="tx-summary-grid">
+<div class="tx-summary-card tx-income-card"><div class="tx-summary-label"><span class="tx-summary-icon">↙</span><span>Total pemasukan</span></div><strong id="txIncomeSummary">Rp0</strong><small>Akumulasi transaksi masuk</small></div>
+<div class="tx-summary-card tx-expense-card"><div class="tx-summary-label"><span class="tx-summary-icon">↗</span><span>Total pengeluaran</span></div><strong id="txExpenseSummary">Rp0</strong><small>Akumulasi transaksi keluar</small></div>
+<div class="tx-summary-card tx-balance-card"><div class="tx-summary-label"><span class="tx-summary-icon">◈</span><span>Selisih transaksi</span></div><strong id="txNetSummary">Rp0</strong><small>Pemasukan dikurangi pengeluaran</small></div>
+</div>
+<div class="tx-list-heading"><div><h3>Riwayat transaksi</h3><p id="txCount">Catatan transaksi terbaru</p></div></div>
+<div class="tx-tools"><label class="tx-search"><span>⌕</span><input id="searchTx" placeholder="Cari nama, kategori, atau dompet..." aria-label="Cari transaksi"></label><select id="filter" aria-label="Filter transaksi"><option value="all">Semua transaksi</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></div>
+<div class="tx-filter-chips" aria-label="Filter cepat"><button class="tx-chip active" data-tx-filter="all">Semua</button><button class="tx-chip" data-tx-filter="income">Pemasukan</button><button class="tx-chip" data-tx-filter="expense">Pengeluaran</button></div>
+<div class="tx-list-shell" id="transactions"></div>
+</section>
+<section id="page-receipt" class="page">
+<div class="section-title"><h2>Catat dari struk</h2></div>
+<div class="panel"><p class="muted">Pilih foto struk dari kamera atau galeri. Periksa dan lengkapi hasilnya sebelum disimpan.</p><label class="upload-zone" for="receiptFile"><span class="upload-icon">▧</span><strong>Ambil foto / pilih struk</strong><small>JPG, PNG, atau WEBP</small><input id="receiptFile" type="file" accept="image/*" capture="environment"></label><div id="receiptPreview" class="receipt-preview"></div>
+<button id="receiptOcrBtn" class="text-btn hidden" type="button">Baca teks struk (OCR)</button><p id="receiptOcrStatus" class="muted" aria-live="polite"></p><label id="receiptOcrTextWrap" class="hidden">Teks hasil pembacaan<textarea id="receiptOcrText" rows="5" readonly></textarea></label>
+<form id="receiptForm" class="hidden"><label>Nama toko<input id="receiptMerchant" placeholder="Nama toko"></label><label>Tanggal<input id="receiptDate" type="date"></label><label>Total (Rp)<input id="receiptAmount" type="number" min="1" required></label><label>Kategori<input id="receiptCategory" list="receiptCategoryOptions" placeholder="Ketik kategori struk" required><datalist id="receiptCategoryOptions"></datalist></label><label>Catatan<input id="receiptNote" placeholder="Opsional"></label><button class="primary" type="submit">Konfirmasi & simpan</button></form></div>
+<p class="notice">Catatan: versi ini menyiapkan alur foto dan konfirmasi manual. OCR otomatis belum aktif; data tidak akan ditebak dari foto.</p>
+</section>
+<section id="page-reports" class="page reports-page"><div class="report-heading"><div><span class="eyebrow">ANALISIS KEUANGAN</span><h2>Laporan</h2><p>Pantau arus uang dan kebiasaan pengeluaranmu.</p></div><label class="report-period">Periode<input id="reportMonth" type="month"></label></div><div class="report-kpi-grid"><div class="report-kpi report-kpi-income"><span>↙ Pemasukan</span><strong id="reportIncome">Rp0</strong><small>Total uang masuk</small></div><div class="report-kpi report-kpi-expense"><span>↗ Pengeluaran</span><strong id="reportExpense">Rp0</strong><small>Total uang keluar</small></div><div class="report-kpi report-kpi-net"><span>◈ Arus bersih</span><strong id="reportNet">Rp0</strong><small>Pemasukan dikurangi pengeluaran</small></div></div><div class="report-insight" id="reportInsight"><span>✦</span><div><strong>Ringkasan periode</strong><p>Ringkasan akan muncul setelah ada transaksi.</p></div></div><div class="report-panel"><div class="report-panel-head"><div><h3>Arus kas harian</h3><p>Perbandingan uang masuk dan keluar</p></div><span class="report-legend"><i class="legend-income"></i> Masuk <i class="legend-expense"></i> Keluar</span></div><div id="reportTrend" class="report-trend"></div></div><div class="report-panel"><div class="report-panel-head"><div><h3>Pengeluaran per kategori</h3><p>Kategori dengan pengeluaran terbesar</p></div></div><div id="categoryDonut" class="category-donut-wrap"></div><div id="categoryReport" class="report-category-list"></div></div><div class="report-panel"><div class="report-panel-head"><div><h3>Anggaran bulanan</h3><p>Bandingkan pengeluaran dengan batas anggaran</p></div></div><form id="budgetForm" class="inline-form"><label>Batas anggaran (Rp)<input id="budgetAmount" type="number" min="0" placeholder="Contoh: 1500000"></label><button class="primary" type="submit">Simpan</button></form><div id="budgetDetail"></div></div><div class="report-export"><div><strong>Kelola data laporan</strong><p>Unduh atau pulihkan catatan keuanganmu.</p></div><div class="actions"><button id="export">Ekspor CSV</button><button id="backup">Backup JSON</button><label class="restore">Pulihkan JSON<input id="restore" type="file" accept="application/json"></label></div></div></section><section id="page-wallets" class="page">
+<div class="section-title"><h2>Dompet & rekening</h2></div><div id="walletList" class="wallet-list"></div>
+<div class="panel import-panel"><h3>Impor mutasi dari file CSV</h3>
+<p class="muted">Pilih file mutasi yang kamu unduh sendiri dari layanan keuangan. Moneta hanya membaca file yang kamu pilih; tidak meminta PIN, password, atau OTP.</p>
+<label class="import-file">Pilih file CSV<input id="statementFile" type="file" accept=".csv,text/csv"></label>
+<div id="importMapping" class="hidden"><div class="two-col">
+<label>Kolom tanggal<select id="mapDate"></select></label><label>Kolom nominal<select id="mapAmount"></select></label>
+<label>Kolom nama/keterangan<select id="mapTitle"></select></label><label>Kolom jenis transaksi<select id="mapType"></select></label>
+<label>Kolom kategori (opsional)<select id="mapCategory"></select></label><label>Masukkan ke dompet<select id="importWallet"></select></label>
+</div><p id="importSummary" class="muted"></p><div id="importPreview" class="import-preview"></div><button id="confirmImport" class="primary" type="button" disabled>Konfirmasi impor</button></div>
+</div>
+<div class="panel"><h3>Tambah dompet</h3><form id="walletForm"><label>Nama dompet<input id="walletName" required placeholder="Contoh: DANA"></label><label>Saldo awal (Rp)<input id="walletBalance" type="number" min="0" value="0" required></label><button class="primary">Tambah dompet</button></form></div>
+</section>
+<section id="page-assistant" class="page">
+<div class="section-title"><h2>Moneta AI Assistant</h2><button class="text-btn" data-go="home">Kembali</button></div><div class="assistant-intro"><div class="brand-mark">M</div><div><strong>Asisten keuangan Moneta</strong><p class="muted">Tanya tentang catatan keuanganmu.</p></div></div><div id="chatMessages" class="chat-messages"><div class="bubble bot">Halo! Aku bisa merangkum pemasukan, pengeluaran, kategori terbesar, dan anggaran dari data yang tersimpan di perangkat ini.</div></div><form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Contoh: pengeluaran terbesarku?" required><button class="primary">Kirim</button></form><p class="notice">Asisten saat ini memakai analisis lokal berbasis aturan, bukan model AI generatif/API.</p>
+</section>
+<section class="panel form-panel" id="transactionPanel"><div class="section-title"><h2 id="formTitle">Tambah transaksi</h2><button id="closeForm" class="icon-btn" type="button">✕</button></div>
+<form id="txForm"><div class="type-switch"><label><input type="radio" name="type" value="expense" checked> Pengeluaran</label><label><input type="radio" name="type" value="income"> Pemasukan</label></div><label>Nama transaksi<input id="title" required placeholder="Contoh: Makan siang"></label><div class="two-col"><label>Kategori<input id="category" list="categoryOptions" placeholder="Ketik atau pilih kategori" required><datalist id="categoryOptions"></datalist></label><label>Dompet<select id="txWallet"></select></label></div><label>Jumlah (Rp)<input id="amount" type="number" min="1" required placeholder="50000"></label><div class="two-col"><label>Tanggal<input id="date" type="date" required></label><label>Catatan<input id="note" placeholder="Opsional"></label></div><button class="primary" type="submit">Simpan transaksi</button></form></section>
+</main>
+<footer>Moneta Finance · Data tersimpan di browser perangkat ini.</footer>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="app.js"></script>
+</body></html>
