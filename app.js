@@ -4,6 +4,22 @@ const defaultCategories={expense:['Makanan & Minuman','Transportasi','Belanja','
 let items=read(KEY,[]), wallets=read(WALLET_KEY,[{id:'cash',name:'Tunai',opening:0,kind:'cash'}],), budget=Number(localStorage.getItem(BUDGET_KEY)||0), receiptImage='', balanceHidden=false;
 function normalizeWalletData(){if(!Array.isArray(wallets)||!wallets.length)wallets=[{id:'cash',name:'Tunai',opening:0}];if(!wallets.some(w=>w.id==='cash'))wallets.unshift({id:'cash',name:'Tunai',opening:0,kind:'cash'});wallets=wallets.map(w=>({...w,kind:w.kind||(w.id==='cash'?'cash':'other')}));const ids=new Set(wallets.map(w=>w.id));items=(Array.isArray(items)?items:[]).map(x=>({...x,walletId:ids.has(x.walletId)?x.walletId:'cash'}))}
 normalizeWalletData();
+// Seed wallet choices once so transaction forms offer common cash, e-wallet and bank wallets.
+function seedStandardWallets(){
+  const marker='moneta-wallet-presets-v1';
+  if(localStorage.getItem(marker))return;
+  const presets=[
+    ['dana','DANA'],['gopay','GoPay'],['ovo','OVO'],['shopeepay','ShopeePay'],['linkaja','LinkAja'],
+    ['bca','Bank BCA'],['bri','Bank BRI'],['bni','Bank BNI'],['mandiri','Bank Mandiri'],['bsi','Bank BSI'],['cimb','Bank CIMB Niaga']
+  ];
+  const existingKinds=new Set(wallets.map(w=>w.kind));
+  presets.forEach(([kind,name])=>{
+    if(!existingKinds.has(kind))wallets.push({id:'preset-'+kind,name,opening:0,kind});
+  });
+  localStorage.setItem(marker,'1');
+  localStorage.setItem(WALLET_KEY,JSON.stringify(wallets));
+}
+seedStandardWallets();
 function read(k,fallback){try{const v=JSON.parse(localStorage.getItem(k));return v??fallback}catch{return fallback}}
 const money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);
 const today=()=>new Date().toISOString().slice(0,10);
