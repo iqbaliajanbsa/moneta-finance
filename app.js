@@ -41,7 +41,36 @@ $('walletForm').onsubmit=e=>{e.preventDefault();const name=$('walletName').value
 $('budgetForm').onsubmit=e=>{e.preventDefault();budget=Math.max(0,Number($('budgetAmount').value)||0);persist()};
 $('toggleBalance').onclick=()=>{balanceHidden=!balanceHidden;$('toggleBalance').textContent=balanceHidden?'Tampilkan':'Sembunyikan';render()};
 $('privacyBtn').onclick=()=>alert('Data Moneta disimpan di localStorage browser pada perangkat ini. Data tidak otomatis tersinkron ke cloud. Gunakan Backup JSON secara berkala.');
-$('receiptFile').onchange=e=>{const file=e.target.files[0];if(!file)return;if(!file.type.startsWith('image/'))return alert('Pilih file gambar.');const reader=new FileReader();reader.onload=()=>{receiptImage=reader.result;$('receiptPreview').innerHTML='<img src="'+receiptImage+'" alt="Pratinjau struk">';$('receiptForm').classList.remove('hidden');$('receiptDate').value=today()};reader.readAsDataURL(file)};
+$('receiptFile').onchange=e=>{const file=e.target.files[0];if(!file)return;if(!file.type.startsWith('image/'))return alert('Pilih file gambar.');if(file.size>12*1024*1024)return alert('Ukuran foto maksimal 12 MB.');const reader=new FileReader();reader.onload=()=>{receiptImage=reader.result;$('receiptPreview').innerHTML='<img src="'+receiptImage+'" alt="Pratinjau struk">';$('receiptForm').classList.remove('hidden');$('receiptOcrBtn').classList.remove('hidden');$('receiptOcrStatus').textContent='Foto siap. OCR berjalan di browser setelah kamu menekan tombol.';$('receiptOcrTextWrap').classList.add('hidden');$('receiptDate').value=today()};reader.readAsDataURL(file)};
+
+async function readReceiptWithOCR(){
+ const btn=$('receiptOcrBtn'),status=$('receiptOcrStatus'),textWrap=$('receiptOcrTextWrap'),textBox=$('receiptOcrText');
+ if(!receiptImage||!window.Tesseract){status.textContent='Mesin OCR belum tersedia. Periksa koneksi internet lalu muat ulang halaman.';return}
+ btn.disabled=true;status.textContent='Menyiapkan OCR bahasa Indonesia dan Inggris…';textWrap.classList.remove('hidden');textBox.value='';
+ let worker;
+ try{
+  worker=await Tesseract.createWorker('ind+eng',1,{logger:m=>{if(m.status==='recognizing text')status.textContent='Membaca struk… '+Math.round((m.progress||0)*100)+'%';}});
+  const result=await worker.recognize(receiptImage),raw=String(result.data.text||'').trim();
+  textBox.value=raw;
+  if(!raw){status.textContent='Teks belum terbaca. Coba foto lebih terang dan lurus, atau isi formulir secara manual.';return}
+  const lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  const totalLines=lines.filter(x=>/(grand\s*total|total\s*bayar|total\s*belanja|jumlah\s*bayar|total|tagihan|amount)/i.test(x));
+  const candidates=[];
+  for(const line of totalLines){
+   const matches=line.match(/(?:rp\s*)?\d[\d.,\s]{1,}/gi)||[];
+   for(const token of matches){const digits=token.replace(/\D/g,'');if(digits.length>=3){const n=Number(digits);if(n>0)candidates.push(n)}}
+  }
+  if(candidates.length)$('receiptAmount').value=candidates[candidates.length-1];
+  const merchant=lines.find(x=>x.length>2&&!/(struk|receipt|invoice|tanggal|date|kasir|cashier|telp|phone|www\.|total|subtotal|tunai|cash|debit|kredit)/i.test(x)&&!/^\d/.test(x));
+  if(merchant&&!$('receiptMerchant').value)$('receiptMerchant').value=merchant.slice(0,80);
+  const dateMatch=raw.match(/\b(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})\b/);
+  if(dateMatch){let y=dateMatch[3];if(y.length===2)y='20'+y;$('receiptDate').value=y+'-'+dateMatch[2].padStart(2,'0')+'-'+dateMatch[1].padStart(2,'0')}
+  status.textContent='Pembacaan selesai. Periksa nama toko, tanggal, dan total secara manual sebelum menyimpan.';
+ }catch(err){status.textContent='OCR gagal dijalankan. Kamu tetap bisa mengisi transaksi secara manual.'}
+ finally{if(worker)try{await worker.terminate()}catch{}btn.disabled=false}
+}
+$('receiptOcrBtn').onclick=readReceiptWithOCR;
+
 $('receiptForm').onsubmit=e=>{e.preventDefault();const amount=Number($('receiptAmount').value);if(amount<=0)return alert('Isi total struk dengan benar.');items.push({id:Date.now(),type:'expense',title:$('receiptMerchant').value.trim()||'Belanja dari struk',category:$('receiptCategory').value,walletId:wallets[0]?.id,amount,date:$('receiptDate').value,note:$('receiptNote').value.trim()+' [struk dilampirkan pada sesi ini]'});persist();e.target.reset();$('receiptPreview').innerHTML='';$('receiptForm').classList.add('hidden');$('receiptFile').value='';receiptImage='';page('transactions');alert('Transaksi dari struk berhasil dicatat. Foto tidak disimpan permanen pada versi ini.')};
 function answer(q){const s=q.toLowerCase(),t=totals(),expenses=items.filter(x=>x.type==='expense'),groups={};expenses.forEach(x=>groups[x.category]=(groups[x.category]||0)+Number(x.amount));const top=Object.entries(groups).sort((a,b)=>b[1]-a[1])[0],m=today().slice(0,7),monthItems=items.filter(x=>x.date.startsWith(m)),mt=totals(monthItems);if(/terbesar|paling besar|kategori/.test(s))return top?'Kategori pengeluaran terbesar adalah '+top[0]+' sebesar '+money(top[1])+'.':'Belum ada data pengeluaran.';if(/pemasukan|pendapatan/.test(s))return 'Total pemasukan tercatat: '+money(t.inc)+'. Untuk bulan ini: '+money(mt.inc)+'.';if(/anggaran|budget/.test(s))return budget?'Anggaran bulan ini '+money(budget)+', pengeluaran '+money(mt.exp)+', sisa '+money(budget-mt.exp)+'.':'Kamu belum menetapkan anggaran bulanan.';if(/bulan|bulan ini/.test(s))return 'Bulan ini: pemasukan '+money(mt.inc)+', pengeluaran '+money(mt.exp)+', selisih '+money(mt.inc-mt.exp)+'.';if(/pengeluaran|belanja|keluar/.test(s))return 'Total pengeluaran tercatat '+money(t.exp)+'. '+(top?'Kategori terbesar: '+top[0]+' ('+money(top[1])+').':'Belum ada transaksi pengeluaran.');return 'Ringkasan seluruh data: saldo bersih '+money(t.inc-t.exp)+', pemasukan '+money(t.inc)+', pengeluaran '+money(t.exp)+'. Coba tanyakan “pengeluaran bulan ini”, “kategori terbesar”, atau “anggaran”.'}
 $('openAssistant').onclick=()=>page('assistant');$('chatForm').onsubmit=e=>{e.preventDefault();const q=$('chatInput').value.trim();if(!q)return;const user=document.createElement('div');user.className='bubble user';user.textContent=q;$('chatMessages').append(user);const bot=document.createElement('div');bot.className='bubble bot';bot.textContent=answer(q);$('chatMessages').append(bot);$('chatInput').value='';$('chatMessages').scrollTop=$('chatMessages').scrollHeight};
