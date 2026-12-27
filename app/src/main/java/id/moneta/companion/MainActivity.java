@@ -1,10 +1,10 @@
 package id.moneta.companion;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.provider.Settings;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -19,6 +19,9 @@ public class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        // Hapus format lama yang menyimpan teks notifikasi lengkap.
+        getSharedPreferences("moneta_local", MODE_PRIVATE).edit().remove("events").apply();
+
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(24, 32, 24, 24);
@@ -31,10 +34,17 @@ public class MainActivity extends Activity {
         root.addView(title);
 
         TextView intro = new TextView(this);
-        intro.setText("Catat notifikasi transaksi pembayaran di perangkat ini. Data disimpan lokal dan perlu diperiksa sebelum dimasukkan ke Moneta Finance.");
+        intro.setText("Menyaring notifikasi DANA dan Gojek di perangkat ini. Hanya sumber aplikasi, nominal yang terdeteksi, dan waktu yang disimpan. Isi notifikasi dan nama merchant tidak disimpan. Data tetap lokal.");
         intro.setTextSize(15);
         intro.setPadding(0, 12, 0, 16);
         root.addView(intro);
+
+        TextView warning = new TextView(this);
+        warning.setText("Penting: izin Notification Access dari Android dapat memberi kemampuan membaca notifikasi secara luas. Filter aplikasi di sini tidak mempersempit izin sistem tersebut. Aktifkan hanya jika memahami risikonya.");
+        warning.setTextSize(13);
+        warning.setTextColor(0xFF8A4B08);
+        warning.setPadding(0, 0, 0, 16);
+        root.addView(warning);
 
         status = new TextView(this);
         status.setTextSize(14);
@@ -42,13 +52,28 @@ public class MainActivity extends Activity {
 
         Button permission = new Button(this);
         permission.setText("Atur izin akses notifikasi");
-        permission.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)));
+        permission.setOnClickListener(v -> startActivity(
+            new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
+        ));
         root.addView(permission);
 
         Button refresh = new Button(this);
         refresh.setText("Muat ulang riwayat");
         refresh.setOnClickListener(v -> render());
         root.addView(refresh);
+
+        Button clear = new Button(this);
+        clear.setText("Hapus semua riwayat lokal");
+        clear.setOnClickListener(v -> new AlertDialog.Builder(this)
+            .setTitle("Hapus riwayat?")
+            .setMessage("Semua catatan notifikasi yang tersimpan di perangkat ini akan dihapus.")
+            .setNegativeButton("Batal", (d, w) -> { })
+            .setPositiveButton("Hapus", (d, w) -> {
+                getSharedPreferences("moneta_local", MODE_PRIVATE)
+                    .edit().remove("events_min").apply();
+                render();
+            }).show());
+        root.addView(clear);
 
         ScrollView scroll = new ScrollView(this);
         list = new LinearLayout(this);
@@ -63,19 +88,25 @@ public class MainActivity extends Activity {
 
     private void render() {
         if (status == null || list == null) return;
-        status.setText("Penerimaan notifikasi: aktifkan izin Android di atas. Sumber yang dipantau: DANA dan Gojek/GoPay jika notifikasinya tersedia.");
+        status.setText("Catatan yang terdeteksi bukan bukti pembayaran dan bukan saldo resmi. Periksa setiap catatan sebelum memasukkannya ke Moneta.");
         list.removeAllViews();
         try {
-            JSONArray rows = new JSONArray(getSharedPreferences("moneta_local", MODE_PRIVATE).getString("events", "[]"));
+            JSONArray rows = new JSONArray(getSharedPreferences(
+                "moneta_local", MODE_PRIVATE
+            ).getString("events_min", "[]"));
             if (rows.length() == 0) {
-                addText("Belum ada notifikasi transaksi yang tersimpan.");
+                addText("Belum ada catatan transaksi yang terdeteksi.");
                 return;
             }
             for (int i = rows.length() - 1; i >= 0; i--) {
                 JSONObject item = rows.getJSONObject(i);
-                addText(item.optString("app") + "\n" + item.optString("title") + "\n" + item.optString("detail") + "\n" + item.optString("time") + "\nStatus: Perlu diperiksa");
+                addText(item.optString("app") + "\nNominal: " +
+                    item.optString("amount") + "\n" +
+                    item.optString("time") + "\nStatus: Perlu diperiksa");
             }
-        } catch (Exception e) { addText("Riwayat lokal belum dapat dibaca."); }
+        } catch (Exception e) {
+            addText("Riwayat lokal belum dapat dibaca.");
+        }
     }
 
     private void addText(String value) {
