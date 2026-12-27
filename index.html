@@ -26,6 +26,7 @@
 <section id="page-receipt" class="page">
 <div class="section-title"><h2>Catat dari struk</h2></div>
 <div class="panel"><p class="muted">Pilih foto struk dari kamera atau galeri. Periksa dan lengkapi hasilnya sebelum disimpan.</p><label class="upload-zone" for="receiptFile"><span class="upload-icon">▧</span><strong>Ambil foto / pilih struk</strong><small>JPG, PNG, atau WEBP</small><input id="receiptFile" type="file" accept="image/*" capture="environment"></label><div id="receiptPreview" class="receipt-preview"></div>
+<button id="receiptOcrBtn" class="text-btn hidden" type="button">Baca teks struk (OCR)</button><p id="receiptOcrStatus" class="muted" aria-live="polite"></p><label id="receiptOcrTextWrap" class="hidden">Teks hasil pembacaan<textarea id="receiptOcrText" rows="5" readonly></textarea></label>
 <form id="receiptForm" class="hidden"><label>Nama toko<input id="receiptMerchant" placeholder="Nama toko"></label><label>Tanggal<input id="receiptDate" type="date"></label><label>Total (Rp)<input id="receiptAmount" type="number" min="1" required></label><label>Kategori<input id="receiptCategory" list="receiptCategoryOptions" placeholder="Ketik kategori struk" required><datalist id="receiptCategoryOptions"></datalist></label><label>Catatan<input id="receiptNote" placeholder="Opsional"></label><button class="primary" type="submit">Konfirmasi & simpan</button></form></div>
 <p class="notice">Catatan: versi ini menyiapkan alur foto dan konfirmasi manual. OCR otomatis belum aktif; data tidak akan ditebak dari foto.</p>
 </section>
@@ -56,5 +57,6 @@
 <form id="txForm"><div class="type-switch"><label><input type="radio" name="type" value="expense" checked> Pengeluaran</label><label><input type="radio" name="type" value="income"> Pemasukan</label></div><label>Nama transaksi<input id="title" required placeholder="Contoh: Makan siang"></label><div class="two-col"><label>Kategori<input id="category" list="categoryOptions" placeholder="Ketik atau pilih kategori" required><datalist id="categoryOptions"></datalist></label><label>Dompet<select id="txWallet"></select></label></div><label>Jumlah (Rp)<input id="amount" type="number" min="1" required placeholder="50000"></label><div class="two-col"><label>Tanggal<input id="date" type="date" required></label><label>Catatan<input id="note" placeholder="Opsional"></label></div><button class="primary" type="submit">Simpan transaksi</button></form></section>
 </main>
 <footer>Moneta Finance · Data tersimpan di browser perangkat ini.</footer>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script src="app.js"></script>
 </body></html>
