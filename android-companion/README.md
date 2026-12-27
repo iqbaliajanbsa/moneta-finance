@@ -1,17 +1,25 @@
-# Moneta Android Companion (prototype)
+# Moneta Android Companion — mode aman
 
-Proyek Android native awal untuk menerima notifikasi transaksi secara lokal pada INFINIX.
+Aplikasi pendamping ini sengaja tidak lagi membaca notifikasi.
 
-## Status
-- Listener Android memakai izin Notification Listener yang diaktifkan sendiri oleh pengguna.
-- Filter awal hanya untuk paket DANA (`id.dana`) dan Gojek (`com.gojek.app`). GoPay mungkin tampil melalui aplikasi Gojek; identifikasi sumber harus diverifikasi di perangkat.
-- Notifikasi yang cocok disimpan lokal di SharedPreferences, maksimum 300 entri.
-- Entri belum otomatis menjadi transaksi Moneta. Ini sengaja: pengguna perlu memeriksa notifikasi, nominal, dan kategori.
-- Tidak ada PIN, password, OTP, atau token yang diminta.
-- Tidak ada pengiriman notifikasi ke server atau cloud.
+## Privasi dan izin
+- Tidak mendaftarkan NotificationListenerService.
+- Tidak meminta izin Notification Access, SMS, kontak, lokasi, atau Internet.
+- AndroidManifest hanya mendeklarasikan activity utama.
+- Tidak membaca saldo atau riwayat DANA/GoPay secara langsung.
+- Tidak mengirim data ke server atau cloud.
 
-## Batasan prototipe
-Teks notifikasi berbeda menurut versi aplikasi, bahasa, dan pengaturan privasi Android. Nama merchant atau nominal mungkin tidak tersedia. Filter kata kunci dan nominal hanyalah pendeteksi awal, bukan bukti transaksi berhasil. Jangan gunakan notifikasi ini sebagai sumber saldo resmi. Sinkronisasi ke PWA Moneta memerlukan mekanisme impor lokal yang aman atau backend resmi yang disetujui pengguna.
+## Cara mencatat transaksi
+Gunakan fitur **Impor CSV** pada aplikasi web/PWA Moneta:
+1. Buka aplikasi DANA atau layanan pembayaran terkait.
+2. Gunakan fitur resmi yang tersedia untuk mengunduh/mengekspor riwayat transaksi.
+3. Periksa file ekspor sebelum digunakan.
+4. Buka Moneta, pilih Impor CSV, petakan kolom, periksa pratinjau, lalu konfirmasi transaksi yang benar.
+
+Ketersediaan ekspor bergantung pada penyedia dan versi aplikasinya. Jika tidak tersedia, catat transaksi secara manual atau gunakan bukti transaksi yang diunduh dari aplikasi resmi.
+
+## Batasan
+Impor CSV bukan sinkronisasi real-time dan tidak membuktikan saldo terkini. Data yang diimpor harus diperiksa pengguna. Jangan pernah memasukkan PIN, password, OTP, atau kredensial e-wallet ke Moneta.
 
 ## Build
-Buka repository di Android Studio, pilih proyek Gradle root, lalu build modul `:app`. Proyek memerlukan Android SDK 35 dan Android Gradle Plugin 8.7.3.
+Proyek memerlukan Android SDK 35, Android Gradle Plugin 8.7.3, Gradle 8.9, dan Java 17.
