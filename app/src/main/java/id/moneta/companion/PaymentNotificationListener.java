@@ -4,6 +4,7 @@ import android.service.notification.NotificationListenerService;
 import android.service.notification.StatusBarNotification;
 import android.app.Notification;
 import android.os.Bundle;
+import android.content.SharedPreferences;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -53,7 +54,7 @@ public class PaymentNotificationListener extends NotificationListenerService {
 
     private void save(String pkg, String title, String detail, long time) {
         try {
-            var prefs = getSharedPreferences("moneta_local", MODE_PRIVATE);
+            SharedPreferences prefs = getSharedPreferences("moneta_local", MODE_PRIVATE);
             JSONArray old = new JSONArray(prefs.getString("events", "[]"));
             // Notification key prevents a single notification from being saved repeatedly.
             String key = pkg + ":" + title + ":" + detail + ":" + time;
