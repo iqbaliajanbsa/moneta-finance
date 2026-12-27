@@ -38,6 +38,15 @@
 </section>
 <section id="page-wallets" class="page">
 <div class="section-title"><h2>Dompet & rekening</h2></div><div id="walletList" class="wallet-list"></div>
+<div class="panel import-panel"><h3>Impor mutasi dari file CSV</h3>
+<p class="muted">Pilih file mutasi yang kamu unduh sendiri dari layanan keuangan. Moneta hanya membaca file yang kamu pilih; tidak meminta PIN, password, atau OTP.</p>
+<label class="import-file">Pilih file CSV<input id="statementFile" type="file" accept=".csv,text/csv"></label>
+<div id="importMapping" class="hidden"><div class="two-col">
+<label>Kolom tanggal<select id="mapDate"></select></label><label>Kolom nominal<select id="mapAmount"></select></label>
+<label>Kolom nama/keterangan<select id="mapTitle"></select></label><label>Kolom jenis transaksi<select id="mapType"></select></label>
+<label>Kolom kategori (opsional)<select id="mapCategory"></select></label><label>Masukkan ke dompet<select id="importWallet"></select></label>
+</div><p id="importSummary" class="muted"></p><div id="importPreview" class="import-preview"></div><button id="confirmImport" class="primary" type="button" disabled>Konfirmasi impor</button></div>
+</div>
 <div class="panel"><h3>Tambah dompet</h3><form id="walletForm"><label>Nama dompet<input id="walletName" required placeholder="Contoh: DANA"></label><label>Saldo awal (Rp)<input id="walletBalance" type="number" min="0" value="0" required></label><button class="primary">Tambah dompet</button></form></div>
 </section>
 <section id="page-assistant" class="page">
