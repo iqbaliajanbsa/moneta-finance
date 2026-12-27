@@ -3,6 +3,8 @@
     <application
         android:allowBackup="false"
         android:label="Moneta Finance"
+        android:icon="@drawable/ic_moneta"
+        android:roundIcon="@drawable/ic_moneta"
         android:usesCleartextTraffic="false"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity
