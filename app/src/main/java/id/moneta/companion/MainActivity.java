@@ -48,7 +48,15 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
-                return !("appassets.androidplatform.net".equals(uri.getHost()));
+                if ("appassets.androidplatform.net".equals(uri.getHost())) return false;
+                if ("github.com".equals(uri.getHost())
+                        && uri.getPath() != null
+                        && uri.getPath().startsWith("/iqbaliajanbsa/moneta-finance/releases")) {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, uri));
+                    } catch (Exception ignored) { }
+                }
+                return true;
             }
         });
 
