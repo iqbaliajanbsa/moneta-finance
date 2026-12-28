@@ -316,3 +316,121 @@ input:focus,select:focus,textarea:focus{border-color:#1bd6a1!important;box-shado
 .badge,.status-pill{background:#123c35!important;color:#45e3b6!important}
 svg text{fill:#d9eee8}
 @media(max-width:600px){.topbar{background:#0b2422!important}.tabs{background:#0d2523!important}.bottom-nav{background:#0b2422!important}}
+
+
+/* MONETA REFERENCE REDESIGN — emerald banking dashboard + olive AI studio */
+:root{color-scheme:dark;--green:#13d6a0;--green-dark:#079a78;--mint:#103b34;--ink:#eff8f4;--muted:#91aaa1;--line:#24453d;--bg:#071a18}
+html,body{background:#071a18!important;color:#eff8f4!important}
+body{background:radial-gradient(ellipse at 50% -15%,#123d34 0%,#071a18 56%)!important}
+main{max-width:760px!important}
+.topbar{background:#081d1b!important;border-bottom:1px solid #183b33!important;padding-top:17px!important}
+.brand h1,.brand p{color:#eff8f4!important}
+.brand p{opacity:.64}
+.brand-mark{background:linear-gradient(145deg,#27e5ae,#087b61)!important;color:#03251c!important;box-shadow:0 0 26px #14d6a044!important;border-radius:14px!important}
+.icon-btn{background:#102b26!important;border:1px solid #285046!important;color:#dff8ef!important}
+.welcome{align-items:center}
+.welcome h2,.section-title h2,.tx-page-heading h2,.report-heading h2,.category-heading h2{color:#f1faf6!important;letter-spacing:-.6px}
+.eyebrow{color:#39dcb0!important;letter-spacing:1.6px!important}
+.welcome p,.tx-page-heading p,.report-heading p,.category-heading p{color:#8eaaa0!important}
+.hero-card{position:relative;overflow:hidden;border:1px solid #2b6958!important;border-radius:25px!important;padding:24px!important;background:linear-gradient(130deg,#092c26 0%,#0b4b3c 55%,#087b60 100%)!important;box-shadow:0 18px 44px #0007,0 0 32px #0ab88716!important}
+.hero-card:before{content:"";position:absolute;width:210px;height:210px;right:-72px;top:-110px;border:1px solid #caffed30;border-radius:50%;box-shadow:0 0 0 18px #caffed08,0 0 0 38px #caffed06}
+.hero-card:after{content:"";position:absolute;width:150px;height:150px;right:24px;bottom:-112px;border-radius:50%;background:#20e0a0;filter:blur(75px);opacity:.24}
+.hero-top,.hero-stats,.hero-card h2{position:relative;z-index:1}
+.hero-top span,.hero-stats small{color:#b7d8cb!important}
+.hero-card h2{font-size:clamp(30px,7vw,40px)!important;letter-spacing:-1.3px;color:#f4fff9!important}
+.hero-stats strong{color:#f2fff8!important}
+.hero-card .light-btn{background:#ffffff17!important;color:#e6fff5!important;border:1px solid #ffffff26!important;backdrop-filter:blur(12px)}
+.primary,.tx-add-btn,.button-primary{background:linear-gradient(135deg,#25e5b0,#08a77f)!important;color:#03271e!important;border:0!important;box-shadow:0 8px 22px #11c99430!important}
+.light-btn,.secondary{background:#123a32!important;color:#c8f8e9!important;border:1px solid #286451!important}
+.tabs{position:sticky;top:0;z-index:8;background:#0b2421ed!important;border:1px solid #1e4238!important;border-radius:18px!important;padding:6px!important;backdrop-filter:blur(18px);box-shadow:0 12px 30px #0005}
+.tab{color:#8ba69c!important;border-radius:12px!important}
+.tab.active{background:linear-gradient(145deg,#16483c,#10362f)!important;color:#45e6b8!important;box-shadow:inset 0 0 0 1px #2a6655}
+.section-title{margin-top:25px!important}
+.section-title h2{font-size:17px!important}
+.panel,.wallet-card,.category-overview,.category-detail-card,.category-manager,.report-panel,.tx-list-shell,.tx-summary-card,.report-kpi,.category-donut-wrap,.wallet-row,.tx-entry{background:#0e2824!important;color:#eaf7f1!important;border-color:#20463c!important;box-shadow:0 10px 28px #0004!important}
+.wallet-card{border-radius:17px!important;background:linear-gradient(145deg,#123b32,#0c2924)!important}
+.wallet-icon,.tx-entry-icon,.category-overview-title>span{background:#17463a!important;color:#46e5b6!important}
+.tx-entry-icon.income{background:#17483a!important;color:#55e9ae!important}
+.tx-entry-main strong,.tx-entry-side strong,.tx-list-heading h3,.report-panel-head h3,.category-detail-card h3,.category-manager h3{color:#eff9f4!important}
+.tx-entry-main small,.tx-date-label,.tx-wallet-tag,.tx-empty,.report-panel-head p,.category-overview-title small,.category-breakdown-row,.category-progress-row>div:first-child{color:#8da99e!important}
+.tx-entry-side strong.plus,.category-overview-title strong{color:#40dfa9!important}
+.tx-entry-side strong.minus,.expense-overview .category-overview-title strong{color:#ff9c9c!important}
+.tx-wallet-tag{background:#17382f!important}
+.tx-summary-card,.report-kpi{border:1px solid #275044!important}
+.tx-income-card,.report-kpi-income{background:linear-gradient(135deg,#123d30,#174b38)!important;color:#6be6b0!important}
+.tx-expense-card,.report-kpi-expense{background:linear-gradient(135deg,#40252b,#512a32)!important;color:#ffabb2!important}
+.tx-balance-card,.report-kpi-net{background:linear-gradient(135deg,#172f36,#1c4145)!important;color:#8ee7db!important}
+.tx-summary-card strong,.report-kpi strong{color:#f3fff9!important}
+.tx-search,.tx-tools select,.tx-chip{background:#0b211e!important;border-color:#26483e!important;color:#dcefe8!important}
+.tx-search input{background:transparent!important;color:#f1faf6!important}
+.tx-chip.active{background:#12644e!important;border-color:#25bd8e!important;color:#eafff6!important}
+.report-insight{background:#12372f!important;border-color:#28604d!important;color:#e3f8ee!important}
+.report-insight p,.report-export p{color:#91aaa0!important}
+.report-category-top,.budget-report-row,.report-category-top strong,.budget-report-row strong{color:#dcefe7!important}
+.report-category-track,.report-budget-track,.category-progress-track{background:#1a3931!important}
+.report-category-track i,.category-progress-row i{background:linear-gradient(90deg,#16c997,#b3e84b)!important}
+.trend-bars{border-color:#24463c!important}
+.trend-in{background:#18d49c!important}.trend-out{background:#ef8b91!important}
+.category-chart{background:conic-gradient(#1ed5a1,#a4df50,#1b8e78)!important}
+.category-hole,.category-donut-hole{background:#0d2823!important}
+.category-hole strong,.category-donut-hole strong{color:#f0faf5!important}
+.category-hole small,.category-donut-hole small{color:#91aaa0!important}
+input,select,textarea,.tx-search,.assistant-composer{background:#091f1c!important;color:#eff8f4!important;border-color:#285044!important}
+input::placeholder,textarea::placeholder{color:#718e83!important}
+input:focus,select:focus,textarea:focus{border-color:#25d6a2!important;box-shadow:0 0 0 3px #1bd6a01b!important}
+.more-menu,.dropdown,.popover{background:#0e2824!important;color:#eff8f4!important;border-color:#24483e!important}
+.update-menu-link{background:#102c26!important;border-color:#285044!important;color:#e8f8f0!important}
+.update-menu-link small{color:#8da99e!important}
+.assistant-banner{background:linear-gradient(120deg,#0b2b25,#0e5b48 72%,#0b795c)!important;border:1px solid #286b54!important;box-shadow:0 16px 35px #0006!important}
+.assistant-banner p{color:#b0d3c5!important}
+.assistant-banner .light-btn{background:#d8fff0!important;color:#07523f!important;border:0!important}
+.ai-shortcut{background:#123a31!important;border-color:#2b6654!important;color:#66e7b9!important}
+
+/* AI page follows the second reference: cinematic olive-black studio and luminous orb */
+.assistant-page{max-width:680px!important;margin:0 auto!important;padding:8px 0 24px!important}
+.assistant-topline{background:#10120d!important;border:1px solid #343b27!important;border-radius:18px!important;padding:11px 13px!important}
+.assistant-back{background:#292e21!important;color:#e9f2d9!important;border:1px solid #454d35!important}
+.assistant-brand strong{color:#f0f3e7!important}
+.assistant-brand small,.assistant-disclaimer{color:#a0a58d!important}
+.assistant-orb{background:radial-gradient(circle at 35% 30%,#e5f6bd 0%,#8ea65c 24%,#34452c 55%,#171d16 78%)!important;color:#f0ffd0!important;box-shadow:0 0 18px #b8d98166,0 0 38px #a6c76b33!important;border:1px solid #a9c77b77!important}
+.assistant-mode{background:#20271b!important;color:#c2d99c!important;border:1px solid #485537!important}
+.assistant-mode i{background:#b8e278!important;box-shadow:0 0 10px #b8e278!important}
+.assistant-welcome{position:relative;overflow:hidden;min-height:255px;margin:16px 0 20px!important;padding:28px 25px!important;border-radius:25px!important;border:1px solid #596044!important;background:radial-gradient(ellipse at 78% 48%,#5b673b55 0%,transparent 34%),linear-gradient(135deg,#171a13,#292d1e 58%,#171b14)!important;box-shadow:0 18px 48px #0008!important}
+.assistant-kicker{color:#c0d993!important;letter-spacing:2px!important}
+.assistant-welcome h2{position:relative;z-index:2;color:#f3f3e7!important;font-size:32px!important;line-height:1.13!important}
+.assistant-welcome h2 em{color:#c7e38d!important;font-style:normal}
+.assistant-welcome p{position:relative;z-index:2;max-width:390px;color:#b7bba6!important;line-height:1.7}
+.assistant-glow{position:absolute!important;right:24px!important;top:45px!important;width:120px!important;height:120px!important;display:grid!important;place-items:center!important;border-radius:50%!important;color:#e4f5bd!important;font-size:46px!important;background:radial-gradient(circle,#d9e8b544 0%,#a5bf7130 28%,#71864b14 55%,transparent 72%)!important;text-shadow:0 0 18px #e0f3b8!important;box-shadow:0 0 40px #b5d47a24,inset 0 0 25px #c4e69c22!important;animation:monetaOrbPulse 4s ease-in-out infinite}
+.assistant-glow:before,.assistant-glow:after{content:"";position:absolute;inset:10px;border:1px solid #d8e7b766;border-radius:43% 57% 50% 50%;transform:rotate(35deg);box-shadow:0 0 20px #c3df8b33}
+.assistant-glow:after{inset:0;transform:rotate(-38deg);border-color:#b4cf7c55}
+@keyframes monetaOrbPulse{0%,100%{transform:scale(.96);filter:brightness(.92)}50%{transform:scale(1.05);filter:brightness(1.18)}}
+.assistant-prompt-heading strong,.assistant-chat-heading strong{color:#f0f2e5!important}
+.assistant-prompt-heading span,.assistant-chat-heading small{color:#9da38a!important}
+.assistant-suggestions{gap:10px!important}
+.assistant-suggestions button{background:linear-gradient(145deg,#20251a,#171d16)!important;border:1px solid #3d4730!important;border-radius:16px!important;color:#eff3e4!important;box-shadow:0 8px 20px #0005!important}
+.assistant-suggestions button>span{background:#343e27!important;color:#cce69b!important;border-radius:11px!important}
+.assistant-suggestions button b{color:#eff3e4!important}
+.assistant-suggestions button small{color:#a3aa91!important}
+.assistant-session-dot{color:#c6e58d!important}
+.chat-messages{background:linear-gradient(180deg,#151a13,#10140f)!important;border:1px solid #333e29!important;border-radius:18px!important;padding:14px!important}
+.assistant-message.bot .bubble,.bubble.bot,.chat-messages>.bubble.bot{background:#252b1d!important;border:1px solid #414b32!important;color:#e7edda!important}
+.chat-messages>.bubble.user,.bubble.user{background:#45552e!important;color:#f5ffdf!important;border:1px solid #71894b!important}
+.assistant-avatar{background:#3a472a!important;color:#d7efaa!important;border:1px solid #71864a!important}
+.assistant-composer{position:sticky!important;bottom:12px!important;background:#20251a!important;border:1px solid #505b3c!important;border-radius:18px!important;box-shadow:0 12px 34px #0009!important}
+.assistant-composer input{background:transparent!important;color:#f0f3e6!important}
+.assistant-send{background:linear-gradient(135deg,#d4ed9d,#8eae5b)!important;color:#1b2714!important}
+.chat-confirm-card{background:#242b1c!important;border-color:#596a3c!important}
+.chat-confirm-card strong,.chat-confirm-grid b{color:#f0f5e5!important}
+.chat-confirm-grid span,.chat-edit-label{color:#aab596!important}
+.chat-confirm-card .primary{background:linear-gradient(135deg,#d4ed9d,#8eae5b)!important;color:#1b2714!important}
+@media(max-width:600px){
+ main{padding-left:13px!important;padding-right:13px!important}
+ .hero-card{padding:22px 19px!important}
+ .assistant-page{padding-left:0!important;padding-right:0!important}
+ .assistant-welcome{min-height:230px;padding:23px 18px!important}
+ .assistant-welcome h2{font-size:27px!important}
+ .assistant-glow{right:9px!important;top:42px!important;width:88px!important;height:88px!important;font-size:34px!important}
+ .assistant-suggestions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .assistant-suggestions button{padding:12px 10px!important}
+ .assistant-composer{bottom:8px!important}
+}
