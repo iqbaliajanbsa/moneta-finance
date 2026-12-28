@@ -280,3 +280,39 @@ input:focus,select:focus,textarea:focus{border-color:#78a8ed;box-shadow:0 0 0 3p
 .chat-confirm-card .primary{background:#2468c8}
 .update-menu-link{border-color:#e3eaf3}
 @media(max-width:600px){.tabs{background:#fffffff4;border-color:#e0e8f2}}
+
+
+/* Moneta visual direction: deep navy + teal + mint, matching the approved reference */
+:root{color-scheme:dark;--green:#19d6a0;--green-dark:#0eb889;--mint:#123b38;--ink:#f2f8f6;--muted:#91aaa4;--line:#24423e;--bg:#071b1a}
+html,body{background:#071b1a!important;color:#f2f8f6!important}
+body{background:radial-gradient(ellipse at 50% -20%,#123b37 0%,#071b1a 58%)!important}
+.topbar,.tabs,.bottom-nav,.nav-bar{background:#0b2422!important;border-color:#1e3d38!important;color:#f2f8f6!important}
+.topbar{box-shadow:0 8px 24px #0003}
+.brand-mark,.assistant-orb{background:linear-gradient(145deg,#1ce0aa,#087b68)!important;box-shadow:0 8px 22px #10c99a35!important;color:#06251f!important}
+.eyebrow,.text-btn,.section-title .action,.tab.active{color:#26d9a5!important}
+.welcome h2,.section-title h2,.section-title h3{color:#f2f8f6!important}
+.hero-card,.assistant-banner,.assistant-welcome{background:linear-gradient(125deg,#102e2d 0%,#0d4a43 58%,#087b68 100%)!important;border:1px solid #23675b!important;box-shadow:0 18px 38px #0005!important}
+.hero-card:before{border-color:#ffffff18!important}
+.card,.panel,.summary-card,.wallet-card,.tx-card,.transaction-card,.report-card,.budget-card,.stat-card,.modal-card,.form-card,.assistant-panel,.chat-panel{background:#102624!important;color:#edf7f4!important;border:1px solid #24443e!important;box-shadow:0 10px 28px #0003!important}
+.tabs{background:#0d2523!important}
+.tab{color:#92aaa4!important}
+.tab.active{background:#123c35!important;border-radius:12px}
+.primary,.tx-add-btn,.button-primary{background:linear-gradient(135deg,#20d9a3,#0a9878)!important;color:#05251e!important;border:0!important;box-shadow:0 8px 20px #10c99a30!important}
+.secondary,.light-btn{background:#183b35!important;color:#c8fff0!important;border:1px solid #286256!important}
+input,select,textarea,.search-box,.chat-input,.assistant-composer{background:#0a1e1d!important;color:#eff8f5!important;border-color:#2a4942!important}
+input::placeholder,textarea::placeholder{color:#78938b!important}
+input:focus,select:focus,textarea:focus{border-color:#1bd6a1!important;box-shadow:0 0 0 3px #19d6a01c!important}
+.wallet-icon,.more-menu button>span:first-child,.update-menu-link>span:first-child,.assistant-suggestions button>span,.assistant-avatar{background:#153c35!important;color:#32dfad!important}
+.assistant-intro,.report-insight,.ai-shortcut{background:#102f2b!important;border-color:#245047!important;color:#e6f5f0!important}
+.bubble.user{background:#124b40!important;color:#eafff7!important}
+.bubble.assistant,.chat-message{background:#102724!important;color:#eff8f5!important}
+.tx-chip{background:#102724!important;color:#b7cbc5!important;border-color:#294941!important}
+.tx-chip.active{background:#0d765f!important;color:#eafff7!important;border-color:#19bd91!important}
+.divider,hr{border-color:#24423e!important}
+.muted,.helper,.caption,.subtext{color:#91aaa4!important}
+.list-row,.wallet-row,.transaction-row,.report-row{border-color:#24423e!important}
+.more-menu,.dropdown,.popover{background:#102624!important;border-color:#24443e!important;color:#edf7f4!important}
+.bottom-nav a.active,.nav-item.active{color:#25dba5!important}
+.badge,.status-pill{background:#123c35!important;color:#45e3b6!important}
+svg text{fill:#d9eee8}
+@media(max-width:600px){.topbar{background:#0b2422!important}.tabs{background:#0d2523!important}.bottom-nav{background:#0b2422!important}}
