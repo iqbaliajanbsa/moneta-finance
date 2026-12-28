@@ -23,6 +23,12 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        // Keep Android system bars visible; do not render the WebView edge-to-edge.
+        getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        getWindow().getDecorView().setSystemUiVisibility(0);
+        getWindow().setStatusBarColor(android.graphics.Color.rgb(8, 29, 27));
+        getWindow().setNavigationBarColor(android.graphics.Color.rgb(8, 29, 27));
+
         assetLoader = new WebViewAssetLoader.Builder()
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                 .build();
