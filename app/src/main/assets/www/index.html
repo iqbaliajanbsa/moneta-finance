@@ -61,7 +61,7 @@
 </section>
 <section id="page-more" class="page more-page"><div class="section-title"><h2>Lainnya</h2><p>Fitur tambahan Moneta</p></div><div class="more-menu"><button data-go="categories"><span>◉</span><span><strong>Kategori</strong><small>Rincian pemasukan dan pengeluaran</small></span><b>›</b></button><button data-go="receipt"><span>▧</span><span><strong>Scan struk</strong><small>Bantu catat transaksi dari foto struk</small></span><b>›</b></button><button data-go="assistant"><span>✦</span><span><strong>Moneta AI</strong><small>Tanya ringkasan dan catat transaksi</small></span><b>›</b></button></div></section>
 <section id="page-assistant" class="page assistant-page">
-<div class="assistant-topline"><button class="assistant-back" data-go="home" type="button" aria-label="Kembali">←</button><div class="assistant-brand"><div class="assistant-orb">✦</div><div><strong>Moneta AI</strong><small>Asisten keuangan pribadi</small></div></div><span class="assistant-mode"><i></i> Mode lokal</span></div>
+<div class="assistant-topline"><button class="assistant-back" data-go="home" type="button" aria-label="Kembali">←</button><div class="assistant-brand"><div class="assistant-orb">✦</div><div><strong>Moneta AI</strong><small>Asisten keuangan pribadi</small></div></div><span id="assistantMode" class="assistant-mode"><i></i> Mode lokal</span></div>
 <div class="assistant-welcome"><span class="assistant-kicker">FINANCIAL COMPANION</span><h2>Halo! Mau bahas<br><em>keuanganmu?</em></h2><p>Tanya soal mengatur uang, memahami tabungan, atau lihat ringkasan catatanmu.</p><div class="assistant-glow">✦</div></div>
 <div class="assistant-prompt-heading"><strong>Mulai dari sini</strong><span>Ide pertanyaan</span></div>
 <div class="assistant-suggestions">
@@ -71,15 +71,16 @@
 <button type="button" data-chat-prompt="Bagaimana cara mulai memahami risiko investasi?"><span>◈</span><b>Kenali investasi</b><small>Pelajari risiko lebih dulu</small></button>
 </div>
 <div class="assistant-chat-heading"><div><strong>Percakapan</strong><small>Riwayat untuk sesi ini</small></div><span class="assistant-session-dot">● Aktif</span></div>
-<div id="chatMessages" class="chat-messages"><div class="assistant-message bot"><span class="assistant-avatar">✦</span><div class="bubble bot">Hai! Aku Moneta, asisten keuanganmu. Saat ini mode AI online belum tersambung, tetapi aku masih bisa membantu membaca ringkasan dan pencatatan transaksi lokal.</div></div></div>
+<div id="chatMessages" class="chat-messages"><div class="assistant-message bot"><span class="assistant-avatar">✦</span><div class="bubble bot">Hai! Aku Moneta, asisten keuanganmu. Aku bisa membantu memahami keuangan dan membaca ringkasan catatanmu. Saat mode online aktif, pesan dan ringkasan keuangan akan dikirim ke layanan AI untuk dijawab.</div></div></div>
 <div id="chatPending"></div>
 <form id="chatForm" class="chat-form assistant-composer"><input id="chatInput" placeholder="Tulis pertanyaan tentang keuangan..." required autocomplete="off"><button class="primary assistant-send" aria-label="Kirim pesan">↑</button></form>
-<p class="assistant-disclaimer">Informasi edukasi, bukan rekomendasi investasi personal. Periksa kembali setiap transaksi sebelum menyimpannya.</p>
+<p class="assistant-disclaimer">Informasi edukasi, bukan rekomendasi investasi personal. Saat AI online aktif, pesan dan ringkasan keuangan dikirim ke layanan AI. Periksa transaksi sebelum menyimpannya.</p>
 </section>
 <section class="panel form-panel" id="transactionPanel"><div class="section-title"><h2 id="formTitle">Tambah transaksi</h2><button id="closeForm" class="icon-btn" type="button">✕</button></div>
 <form id="txForm"><div class="type-switch"><label><input type="radio" name="type" value="expense" checked> Pengeluaran</label><label><input type="radio" name="type" value="income"> Pemasukan</label></div><div id="expenseFields"><label>Nama transaksi<input id="title" required placeholder="Contoh: Makan siang"></label><div class="two-col"><label>Kategori<input id="category" list="categoryOptions" placeholder="Ketik atau pilih kategori" required><datalist id="categoryOptions"></datalist></label><label>Dompet<select id="txWallet"></select></label></div></div><div id="incomeFields" class="hidden"><label>Nama pemasukan<input id="incomeName" list="incomeNameOptions" placeholder="Contoh: Gaji" maxlength="60"><datalist id="incomeNameOptions"><option value="Gaji"></option><option value="Uang saku"></option><option value="Bonus"></option><option value="Hadiah"></option><option value="Bisnis"></option><option value="Investasi"></option><option value="Lainnya"></option></datalist></label><label>Sumber pemasukan · Dari mana didapat?<input id="incomeSource" maxlength="100" placeholder="Contoh: Gaji dari kantor, uang dari orang tua"></label><label>Dompet tujuan<select id="txWalletIncome"></select></label></div><label>Jumlah (Rp)<input id="amount" type="number" min="1" required placeholder="50000"></label><div class="two-col"><label>Tanggal<input id="date" type="date" required></label><label>Catatan<input id="note" placeholder="Opsional"></label></div><button class="primary" type="submit">Simpan transaksi</button></form></section>
 </main>
 <footer>Moneta Finance · Data tersimpan di browser perangkat ini.</footer>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="ai-config.js"></script>
 <script src="app.js"></script>
 </body></html>
