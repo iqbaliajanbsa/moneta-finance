@@ -527,3 +527,6 @@ main > .page:not(#page-assistant) .ai-shortcut,main > .page:not(#page-assistant)
 
 /* Scan struk menjadi bagian dari halaman Transaksi. */
 .receipt-section-title{margin-top:26px}.receipt-tools{margin-top:12px}.receipt-tools .section-title{margin-top:0}
+
+/* Five primary destinations in the fixed bottom navigation. */
+.bottom-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:2px}.bottom-nav .tab{min-width:0;padding-left:3px;padding-right:3px;}
