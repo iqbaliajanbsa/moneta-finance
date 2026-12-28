@@ -530,3 +530,10 @@ main > .page:not(#page-assistant) .ai-shortcut,main > .page:not(#page-assistant)
 
 /* Five primary destinations in the fixed bottom navigation. */
 .bottom-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:2px}.bottom-nav .tab{min-width:0;padding-left:3px;padding-right:3px;}
+
+
+/* FINAL NAV + AI VISIBILITY FIX v24 */
+nav.bottom-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;align-items:center!important;gap:2px!important;white-space:nowrap!important;overflow:hidden!important}
+nav.bottom-nav .tab{width:100%!important;min-width:0!important;max-width:none!important;white-space:nowrap!important;flex-wrap:nowrap!important;padding:5px 1px!important;gap:3px!important}
+nav.bottom-nav .tab span:not(.nav-icon){display:block!important;white-space:nowrap!important;font-size:clamp(8px,2.4vw,10px)!important;letter-spacing:-.2px!important}
+main > .page:not(#page-assistant) .ai-shortcut,main > .page:not(#page-assistant) .assistant-banner,main > .page:not(#page-assistant) [data-go="assistant"],main > .page:not(#page-assistant) [data-chat-prompt],main > .page:not(#page-assistant) [class*="assistant"],main > .page:not(#page-assistant) [id*="assistant"],main > .page:not(#page-assistant) [aria-label*="AI"],main > .page:not(#page-assistant) [title*="AI"]{display:none!important;visibility:hidden!important}
