@@ -501,3 +501,23 @@ body{padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
 .bottom-nav .tab span:not(.nav-icon){display:block!important;font-size:10px!important}
 .bills-page .notice{margin-top:18px}
 @media(max-width:600px){.bottom-nav{bottom:calc(8px + env(safe-area-inset-bottom))!important;width:calc(100% - 20px)!important}.bottom-nav .tab{min-height:54px!important}.bills-page .tx-page-heading{gap:10px}}
+
+
+/* Android WebView layout correction: keep primary navigation anchored to viewport bottom */
+html{min-height:100%;height:auto}
+body{min-height:100vh;min-height:100dvh;padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+nav.bottom-nav{
+  position:fixed!important;
+  top:auto!important;
+  right:10px!important;
+  bottom:calc(8px + env(safe-area-inset-bottom))!important;
+  left:10px!important;
+  width:auto!important;
+  max-width:520px!important;
+  margin:0 auto!important;
+  transform:none!important;
+  z-index:999!important;
+}
+@media(max-width:600px){
+  nav.bottom-nav{right:10px!important;left:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important}
+}
