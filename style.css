@@ -521,3 +521,6 @@ nav.bottom-nav{
 @media(max-width:600px){
   nav.bottom-nav{right:10px!important;left:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important}
 }
+
+/* AI hanya tersedia pada tab AI, bukan di Beranda. */
+#page-home .ai-shortcut,#page-home .assistant-banner,#page-home [data-go="assistant"]{display:none!important}
