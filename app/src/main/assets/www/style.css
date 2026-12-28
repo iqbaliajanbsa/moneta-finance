@@ -181,3 +181,62 @@ footer{color:#91a0aa}
  footer{padding:18px 10px 95px}
 }
 @media(max-width:370px){.welcome h2{font-size:20px}.hero-stats{gap:18px}.hero-stats strong{font-size:12px}.tab span{font-size:8px}.tx-summary-card small,.report-kpi small{display:none}}
+
+
+/* Moneta 2027 concept refresh — calm editorial fintech + conversational assistant */
+:root{--green:#087f73;--green-dark:#06675e;--mint:#e8f7f3;--ink:#152d3a;--muted:#758995;--bg:#f4f7f8}
+body{background:#f4f7f8;color:#152d3a}
+.topbar{background:#f4f7f8;padding-top:18px}
+.brand-mark{background:linear-gradient(145deg,#16b99a,#086c68);border-radius:16px;box-shadow:0 8px 20px #0b8c762b}
+.welcome h2{font-size:29px;letter-spacing:-1.1px}
+.hero-card{background:linear-gradient(118deg,#102f40 0%,#075f5c 58%,#0b9a7c 100%);border-radius:27px;box-shadow:0 20px 40px #0b51451e}
+.tabs{border-radius:18px;box-shadow:0 10px 28px #17394b0c}
+.wallet-card,.panel,.metric,.report-panel,.category-overview,.category-detail-card,.category-manager{border-radius:19px;box-shadow:0 8px 26px #17394b09}
+.primary,.tx-add-btn{background:linear-gradient(135deg,#0b9b80,#087265)}
+.assistant-page{padding-bottom:18px}
+.assistant-topline{display:flex;align-items:center;gap:12px;margin:8px 0 18px}
+.assistant-back{width:39px;height:39px;border:1px solid #e2eaf0;border-radius:13px;background:#fff;color:#34505e;font-size:20px}
+.assistant-brand{display:flex;align-items:center;gap:10px;flex:1}
+.assistant-orb{width:39px;height:39px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:20px;background:linear-gradient(145deg,#1bb99b,#08766c);box-shadow:0 7px 17px #0b92772c}
+.assistant-brand strong,.assistant-brand small{display:block}
+.assistant-brand strong{font-size:14px;color:#193747}
+.assistant-brand small{font-size:10px;color:#82939d;margin-top:3px}
+.assistant-mode{font-size:9px;font-weight:800;color:#788d97;background:#e9eff1;padding:7px 9px;border-radius:20px;white-space:nowrap}
+.assistant-mode i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d69a42;margin-right:4px}
+.assistant-welcome{position:relative;overflow:hidden;border-radius:25px;padding:23px 21px;margin:0 0 20px;color:white;background:linear-gradient(125deg,#102f43 0%,#145a5d 62%,#087c70 100%);box-shadow:0 16px 35px #103f4824}
+.assistant-kicker{font-size:9px;font-weight:850;letter-spacing:1.8px;color:#8ee4d0}
+.assistant-welcome h2{position:relative;z-index:1;font-size:30px;line-height:1.12;letter-spacing:-1.1px;margin:13px 0 10px}
+.assistant-welcome h2 em{font-style:normal;color:#8ee4d0}
+.assistant-welcome p{position:relative;z-index:1;max-width:300px;color:#d2e5e4;font-size:11px;line-height:1.65;margin:0}
+.assistant-glow{position:absolute;right:16px;top:15px;width:105px;height:105px;border-radius:50%;display:grid;place-items:center;font-size:47px;color:#b6f4e5;background:radial-gradient(circle,#ffffff30,#ffffff08 68%,transparent 70%);box-shadow:0 0 0 16px #ffffff08,0 0 0 34px #ffffff05}
+.assistant-prompt-heading,.assistant-chat-heading{display:flex;align-items:center;justify-content:space-between;margin:19px 1px 10px}
+.assistant-prompt-heading strong,.assistant-chat-heading strong{font-size:13px;color:#203b49}
+.assistant-prompt-heading span{font-size:9px;color:#8999a2}
+.assistant-suggestions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.assistant-suggestions button{display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;text-align:left;padding:12px 11px;border:1px solid #e4ebef;border-radius:16px;background:#fff;box-shadow:0 5px 17px #1c3b4b08;min-width:0}
+.assistant-suggestions button>span{grid-row:1/3;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#e8f7f2;color:#0b8a74;font-size:16px}
+.assistant-suggestions b{font-size:10px;color:#264351}
+.assistant-suggestions small{font-size:8px;color:#8b9aa2;margin-top:3px}
+.assistant-chat-heading{margin-top:23px}
+.assistant-chat-heading small{display:block;color:#8b9aa2;font-size:9px;margin-top:3px}
+.assistant-session-dot{font-size:9px;color:#0b987b}
+.chat-messages{min-height:115px;max-height:48vh;overflow:auto;padding:12px 2px;gap:12px}
+.assistant-message{display:flex;align-items:flex-start;gap:8px;max-width:94%}
+.assistant-avatar{width:27px;height:27px;flex:0 0 27px;border-radius:9px;display:grid;place-items:center;background:#e2f5ef;color:#07866f;font-size:14px}
+.assistant-message .bubble.bot{max-width:100%;background:#fff;border:1px solid #e6edf0;border-radius:5px 15px 15px 15px;padding:13px 14px;box-shadow:0 5px 16px #17394b08}
+.chat-messages>.bubble.user{border-radius:15px 15px 4px 15px;background:#dff4ee;color:#155b50}
+.assistant-composer{position:sticky;bottom:83px;display:grid;grid-template-columns:1fr 42px;gap:8px;padding:7px;background:#fff;border:1px solid #e0e9ed;border-radius:17px;box-shadow:0 9px 26px #183b4b13}
+.assistant-composer input{border:0!important;box-shadow:none!important;padding:11px 9px;font-size:12px}
+.assistant-send{width:40px;height:40px;padding:0;border-radius:13px;font-size:21px;box-shadow:none}
+.assistant-disclaimer{font-size:9px;line-height:1.5;color:#8a9aa3;margin:10px 4px}
+.chat-confirm-card{border-radius:16px}
+@media(max-width:560px){
+ .assistant-welcome{padding:21px 18px;border-radius:22px}
+ .assistant-welcome h2{font-size:27px}
+ .assistant-glow{right:7px;top:23px;width:82px;height:82px;font-size:36px}
+ .assistant-suggestions{gap:8px}
+ .assistant-suggestions button{padding:11px 9px;grid-template-columns:27px 1fr;column-gap:7px}
+ .assistant-suggestions button>span{width:27px;height:27px}
+ .assistant-composer{bottom:84px}
+}
+@media(min-width:760px){.assistant-page{max-width:760px;margin:0 auto}.assistant-welcome{padding:30px}.assistant-welcome h2{font-size:36px}.assistant-suggestions{grid-template-columns:repeat(4,1fr)}.assistant-suggestions button{grid-template-columns:1fr;grid-template-rows:auto auto auto}.assistant-suggestions button>span{grid-row:auto;margin-bottom:7px}}
