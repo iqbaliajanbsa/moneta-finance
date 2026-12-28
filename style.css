@@ -523,7 +523,7 @@ nav.bottom-nav{
 }
 
 /* AI hanya tersedia pada tab AI, bukan di Beranda. */
-main > .page:not(#page-assistant) .ai-shortcut,main > .page:not(#page-assistant) .assistant-banner,main > .page:not(#page-assistant) [data-go="assistant"]{display:none!important}
+main > .page:not(#page-assistant) .ai-shortcut,main > .page:not(#page-assistant) .assistant-banner,main > .page:not(#page-assistant) [data-go="assistant"],main > .page:not(#page-assistant) [data-chat-prompt]{display:none!important}
 
 /* Scan struk menjadi bagian dari halaman Transaksi. */
 .receipt-section-title{margin-top:26px}.receipt-tools{margin-top:12px}.receipt-tools .section-title{margin-top:0}
