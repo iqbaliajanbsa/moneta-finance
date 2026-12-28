@@ -240,3 +240,43 @@ body{background:#f4f7f8;color:#152d3a}
  .assistant-composer{bottom:84px}
 }
 @media(min-width:760px){.assistant-page{max-width:760px;margin:0 auto}.assistant-welcome{padding:30px}.assistant-welcome h2{font-size:36px}.assistant-suggestions{grid-template-columns:repeat(4,1fr)}.assistant-suggestions button{grid-template-columns:1fr;grid-template-rows:auto auto auto}.assistant-suggestions button>span{grid-row:auto;margin-bottom:7px}}
+
+
+/* Moneta premium blue redesign — align every screen with the approved transaction mockup */
+:root{--green:#2468c8;--green-dark:#174f9e;--mint:#eaf1ff;--ink:#192f4b;--muted:#7e8da3;--line:#e5ebf3;--bg:#f4f7fc}
+body{background:#f4f7fc;color:#192f4b}
+.topbar{background:#f4f7fc}
+.brand-mark{background:linear-gradient(145deg,#4388ef,#174f9e);box-shadow:0 8px 20px #2468c82b}
+.eyebrow{color:#2869c6}
+.welcome h2,.section-title h2{color:#1b3555}
+.welcome>.primary,.primary{background:linear-gradient(135deg,#347ce0,#1d59b7);box-shadow:0 7px 17px #2468c82b}
+.hero-card{background:linear-gradient(120deg,#142e50 0%,#1c5597 62%,#347fe0 100%);box-shadow:0 18px 38px #183d6a25}
+.hero-card:before{border-color:#ffffff24}
+.tabs{border-color:#e3eaf3;background:#ffffffed}
+.tab.active{background:#eaf1ff;color:#2468c8}
+.text-btn{color:#2468c8}
+.wallet-icon{background:#eaf1ff;color:#2468c8}
+.assistant-banner{background:linear-gradient(115deg,#142e50,#245fae);box-shadow:0 12px 26px #183e6b20}
+.assistant-banner .eyebrow{color:#b9d4ff}
+.assistant-banner .light-btn{color:#245fae}
+input:focus,select:focus,textarea:focus{border-color:#78a8ed;box-shadow:0 0 0 3px #2468c81a}
+.primary:hover{background:#174f9e}
+.wallet-row button{background:#fff0f1}
+.more-menu button>span:first-child,.update-menu-link>span:first-child{background:#eaf1ff;color:#2468c8}
+.assistant-intro{background:#edf3ff;border-color:#dce8fb}
+.bubble.user{background:#e6efff;color:#234f8e}
+.ai-shortcut{border-color:#d7e5fb;background:#eff5ff;color:#2468c8}
+.tx-add-btn,.tx-chip.active{background:linear-gradient(135deg,#347ce0,#1d59b7);border-color:#1d59b7}
+.tx-summary-card{box-shadow:0 8px 22px #17345b0d}
+.report-insight{background:#f0f5ff;border-color:#dfe9fa}
+.assistant-orb{background:linear-gradient(145deg,#4388ef,#174f9e);box-shadow:0 7px 17px #2468c82c}
+.assistant-welcome{background:linear-gradient(125deg,#142e50 0%,#1d5598 65%,#347fe0 100%);box-shadow:0 16px 35px #103f4824}
+.assistant-kicker,.assistant-welcome h2 em{color:#b9d4ff}
+.assistant-glow{color:#dce9ff}
+.assistant-suggestions button>span,.assistant-avatar{background:#eaf1ff;color:#2468c8}
+.assistant-session-dot{color:#2468c8}
+.assistant-mode i{background:#d69a42}
+.assistant-composer{border-color:#dfe8f5}
+.chat-confirm-card .primary{background:#2468c8}
+.update-menu-link{border-color:#e3eaf3}
+@media(max-width:600px){.tabs{background:#fffffff4;border-color:#e0e8f2}}
