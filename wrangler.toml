@@ -1,0 +1,5 @@
+name = "moneta-ai"
+main = "backend/worker.js"
+compatibility_date = "2026-12-29"
+
+# OPENAI_API_KEY must be added as a Worker Secret in Cloudflare.
